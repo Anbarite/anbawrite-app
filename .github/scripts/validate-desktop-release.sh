@@ -19,12 +19,12 @@ jq -e --arg tag "$tag" '
 
 jq -e --arg version "$version" '
   . as $manifest |
-  .version == $version and
   [
     "darwin-aarch64",
     "darwin-x86_64",
     "windows-x86_64-nsis"
   ] as $platforms |
+  .version == $version and
   all(
     $platforms[];
     (. as $platform |
